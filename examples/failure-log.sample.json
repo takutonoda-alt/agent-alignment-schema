@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "id": "FL-2026-04-17-001",
+  "date": "2026-04-17",
+  "repo": "example-repo",
+  "commit": "abc1234",
+  "intent": "E2Eスモークの実行",
+  "mismatch_type": "env_precondition_miss",
+  "symptom": "localhostの対象ポートが別プロセスで占有されていた",
+  "root_cause": "実行前のポート確認をしていなかった",
+  "detection": "smoke testで404が返った",
+  "fix": "テスト対象を3100に変更しE2E_BASE_URLを指定",
+  "preventive_rule": "E2E前に起動中プロセスとURLを固定確認する",
+  "severity": "S2",
+  "cost": {
+    "minutes": 25,
+    "impact": "検証遅延"
+  },
+  "tags": ["e2e", "env"],
+  "evidence": ["scripts/e2e-smoke.mjs"]
+}
